@@ -1,0 +1,12 @@
+{
+ "siteId": "6846e0f69b48bd33083ccf30",
+ "cmsRoutes": {
+  "/post/": "posts",
+  "/project/": "projects"
+ },
+ "favicon": "/assets/images/logo-small.jpg",
+ "touchIcon": "/assets/images/logo.png",
+ "bodyClass": "",
+ "videoDelay": 0,
+ "ogImage": ""
+}

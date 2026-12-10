@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListPostsB9a72f from "@/components/cms/ListPostsB9a72f.astro";
+import ListProjects0ae9c0 from "@/components/cms/ListProjects0ae9c0.astro";
+import ListProjectsCc5265 from "@/components/cms/ListProjectsCc5265.astro";
+import ListProjectsFa6370 from "@/components/cms/ListProjectsFa6370.astro";
+import Nav from "@/components/shared/Nav.astro";
+import S01Hero from "@/components/sections/home/S01Hero.astro";
+import S02Container from "@/components/sections/home/S02Container.astro";
+import S03Section03 from "@/components/sections/home/S03Section03.astro";
+import S04Section01 from "@/components/sections/home/S04Section01.astro";
+import S05Section04 from "@/components/sections/home/S05Section04.astro";
+import S06Section03 from "@/components/sections/home/S06Section03.astro";
+import S07SectionForCta from "@/components/sections/home/S07SectionForCta.astro";
+const all_posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const all_projects = (await getCollection("projects", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = ["bold-moves", "studio-focus", "design-depth", "clicks-and-magic", "creative-impact", "digital-direction"].map((id) => all_projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+const list1 = ["bold-moves", "design-depth", "clicks-and-magic", "creative-impact", "digital-direction", "studio-focus"].map((id) => all_projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+const list2 = ["bold-moves", "design-depth", "clicks-and-magic", "creative-impact", "digital-direction", "studio-focus"].map((id) => all_projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+const list3 = ["how-to-turn-website-visitors-into-loyal-customers-through-smart-ux-and-content", "why-brand-consistency-is-the-secret-weapon-behind-long-term-business-growth", "5-proven-strategies-to-boost-your-online-presence-and-drive-real-results"].map((id) => all_posts.find((p) => p.id === id)).filter((p) => p !== undefined);
+---
+<Layout route="/" title="" description="">
+<div class="page-wrapper"><Nav cls="navigation-wrapper" /><S01Hero /><section class="section _02"><S02Container /><div class="margin-100 make-50"><div class="work-main"><div class="work-marque-wrapper"><ListProjectsCc5265 items={list0} /></div><div class="work-marque-wrapper hide"><ListProjectsFa6370 items={list1} /></div><div class="work-marque-wrapper hide"><ListProjects0ae9c0 items={list2} /></div></div></div><div class="margin-60"><div class="button-flex center"><a class="button w-inline-block" href="/work"><div class="button-border"></div><div class="button-inner"><div class="button-txt">View all works</div></div></a></div></div></section><S03Section03 /><S04Section01 /><S05Section04 /><section class="section"><div class="container"><div><div class="max-w-width _01" data-w-id="208ec659-9fff-04a5-8f4b-35643ecb76dc" style="opacity:0"><div class="testi-small-flex"><div class="star-flex"><p class="p-03">[ recent news ]<br/></p></div></div><h2 class="display-1 _01">Insights that drive real <span class="other-font">results</span></h2><div class="margin-20"><p class="p-02">Cutting through the noise with expert clarity</p></div></div></div><div class="margin-60"><div><ListPostsB9a72f items={list3} /></div></div></div></section><S06Section03 /><S07SectionForCta /><Footer cls="footer" /></div>
+</Layout>

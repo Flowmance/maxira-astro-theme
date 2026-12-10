@@ -1,0 +1,7 @@
+---
+/** CMS list (projects): the original first item is the template for every entry. */
+import type { CollectionEntry } from "astro:content";
+interface Props { items: CollectionEntry<"projects">[] }
+const { items } = Astro.props;
+---
+<div class="w-dyn-list"><div class="work-marque _01 w-dyn-items" role="list">{items.map((p, idx) => (<div class="w-dyn-item" role="listitem"><a class="work-wrapper-first w-inline-block" data-w-id="f1acb048-0820-41e1-b3cf-6974f2cb0d8f" href={`/project/${p.id}/`}><div class="work-content"><div class="project-circle-text"><img alt="" class="play-icon" loading="lazy" src={(p.data.cards?.["play-icon@621876"] ?? p.data.cards?.["play-icon"])?.src} style="--ar:250/250" width="125"/></div><img alt="" class="work-photo-first" loading="lazy" sizes={(p.data.cards?.["work-photo-first@621876"] ?? p.data.cards?.["work-photo-first"])?.sizes} src={(p.data.cards?.["work-photo-first@621876"] ?? p.data.cards?.["work-photo-first"])?.src} srcset={(p.data.cards?.["work-photo-first@621876"] ?? p.data.cards?.["work-photo-first"])?.srcset} style="--ar:2400/1800"/></div><div class="vertical-flex"><div class="title-line-wrapper"><h3 aria-level="2" class="work-title-first">{p.data.title}</h3><div class="line-overlay"><div class="line-title"></div></div></div></div></a></div>))}</div></div>

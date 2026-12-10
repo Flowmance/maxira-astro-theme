@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Footer from "@/components/shared/Footer.astro";
+import Nav from "@/components/shared/Nav.astro";
+import S01UtilityPageContent from "@/components/sections/not-found/S01UtilityPageContent.astro";
+import S02SectionForCta from "@/components/sections/not-found/S02SectionForCta.astro";
+---
+<Layout route="/404" title="Page not found" description="">
+<div class="utility-page-wrap"><S01UtilityPageContent /><Nav cls="navigation-wrapper" wid={[null, null]} st={[null, null]} /><div class="shadow-absolute"></div></div><S02SectionForCta /><Footer cls="footer" />
+</Layout>

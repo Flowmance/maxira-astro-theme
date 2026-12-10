@@ -1,0 +1,14 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListProjects61fc19 from "@/components/cms/ListProjects61fc19.astro";
+import Nav from "@/components/shared/Nav.astro";
+import S01HeroForInner from "@/components/sections/work/S01HeroForInner.astro";
+import S02SectionForCta from "@/components/sections/work/S02SectionForCta.astro";
+const all_projects = (await getCollection("projects", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = ["bold-moves", "studio-focus", "design-depth", "clicks-and-magic", "creative-impact", "digital-direction"].map((id) => all_projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+---
+<Layout route="/work" title="Work" description="">
+<div class="page-wrapper"><Nav cls="navigation-wrapper" /><S01HeroForInner /><section class="section _05"><div class="container"><div><div><ListProjects61fc19 items={list0} /></div></div></div></section><S02SectionForCta /><Footer cls="footer" /></div>
+</Layout>

@@ -1,0 +1,14 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListPostsF4b301 from "@/components/cms/ListPostsF4b301.astro";
+import Nav from "@/components/shared/Nav.astro";
+import S01HeroForInner from "@/components/sections/blog/S01HeroForInner.astro";
+import S02SectionForCta from "@/components/sections/blog/S02SectionForCta.astro";
+const all_posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = ["how-to-turn-website-visitors-into-loyal-customers-through-smart-ux-and-content", "why-brand-consistency-is-the-secret-weapon-behind-long-term-business-growth", "5-proven-strategies-to-boost-your-online-presence-and-drive-real-results", "the-future-of-digital-design-key-trends-that-will-shape-the-next-decade"].map((id) => all_posts.find((p) => p.id === id)).filter((p) => p !== undefined);
+---
+<Layout route="/blog" title="Blog" description="">
+<div class="page-wrapper"><Nav cls="navigation-wrapper" /><S01HeroForInner /><section class="section _05"><div class="container"><div><div><ListPostsF4b301 items={list0} /></div></div></div></section><S02SectionForCta /><Footer cls="footer" /></div>
+</Layout>
